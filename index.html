@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMS | Anna University - Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ==================== NEW LOGIN PAGE (Image-6 style) ==================== -->
+<div id="login-view" class="lp-wrap">
+
+  <!-- Top Navigation Bar -->
+  <header class="lp-header">
+    <div class="lp-brand">
+      <span class="lp-brand-icon"><i class="fa fa-bolt"></i></span>
+      <span class="lp-brand-name">SEMS</span>
+    </div>
+    <nav class="lp-nav">
+      <a class="lp-nav-link active">HOME</a>
+      <a class="lp-nav-link">SERVICE</a>
+      <a class="lp-nav-link">ABOUT US</a>
+      <a class="lp-nav-link">TEAM</a>
+      <a class="lp-nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Main Login Body -->
+  <main class="lp-main">
+    <div class="lp-center-box">
+      <div class="lp-note">
+        <p class="lp-note-text">
+          <strong>Note : Any request for change of Faculty or change of Elective
+          courses will NOT BE ENTERTAINED AFTER the student has
+          successfully completed the Enrollment process and locked it.</strong>
+        </p>
+      </div>
+
+      <div class="lp-form-box">
+        <div class="lp-title-row">
+          <h2 class="lp-form-title">Login</h2>
+          <div class="lp-role-tabs">
+            <button type="button" class="lp-role-tab active" id="tab-student">Student</button>
+            <button type="button" class="lp-role-tab" id="tab-staff">Admin Login</button>
+          </div>
+        </div>
+
+        <div id="login-error-msg" class="lp-error hidden"></div>
+
+        <form id="login-form" autocomplete="off">
+          <div class="lp-field-row">
+            <label id="lp-username-label" class="lp-field-label">Username</label>
+            <div class="lp-input-wrap">
+              <input type="text" id="login-username" class="lp-input" required />
+              <span class="lp-input-icon"><i class="fa fa-check" id="user-check-icon" style="display:none;color:#5cb85c;"></i></span>
+            </div>
+          </div>
+
+          <div class="lp-field-row">
+            <label class="lp-field-label">Password</label>
+            <div class="lp-input-wrap">
+              <input type="password" id="login-password" class="lp-input" required />
+              <button type="button" class="lp-eye-btn" id="toggle-login-pass">
+                <i class="fa fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lp-btn-row">
+            <a class="lp-forgot-link" href="#">Forgot Password?</a>
+            <button type="button" class="lp-btn-signup" id="lp-btn-signup">Sign Up</button>
+            <button type="submit" class="lp-btn-login">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="lp-footer">
+    <div class="lp-footer-brand">
+      <span class="lp-brand-icon sm"><i class="fa fa-bolt"></i></span>
+      <span class="lp-brand-name sm">SEMS</span>
+    </div>
+    <div class="lp-social-icons">
+      <a href="#"><i class="fa fa-envelope"></i></a>
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      <a href="#"><i class="fa fa-globe"></i></a>
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-linkedin"></i></a>
+      <a href="#"><i class="fa fa-github"></i></a>
+    </div>
+  </footer>
+</div><!-- end #login-view -->
+
+<!-- ==================== PORTAL SHELL ==================== -->
+<div id="portal-view" class="wrapper hidden">
+
+  <!-- Top Header -->
+  <header class="main-header">
+    <a href="#" class="logo" id="brand-logo">
+      <span class="logo-mini"><b>AU</b></span>
+      <span class="logo-lg"><b>SEMS</b></span>
+    </a>
+    <nav class="navbar">
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle">
+        <i class="fa fa-bars"></i>
+      </button>
+      <div class="navbar-custom-menu">
+        <div class="user-menu">
+          <img id="header-user-img" src="" alt="User" class="user-image" />
+          <span id="header-user-name">USER</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Left Sidebar -->
+  <aside class="main-sidebar" id="main-sidebar">
+    <section class="sidebar">
+      <div class="user-panel">
+        <div class="pull-left image">
+          <img id="sidebar-user-img" src="" alt="User" class="img-circle" />
+        </div>
+        <div class="pull-left info">
+          <p id="sidebar-user-name">USER</p>
+          <span class="user-role-status">
+            <i class="fa fa-circle text-success"></i>
+            <span id="sidebar-user-role">Student</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- STUDENT SIDEBAR -->
+      <ul class="sidebar-menu hidden" id="student-sidebar-menu">
+        <li class="header">MAIN NAVIGATION</li>
+        <li class="active" data-page="dashboard">
+          <a href="#"><i class="fa fa-dashboard"></i><span>Dashboard</span></a>
+        </li>
+        <li data-page="circular">
+          <a href="#"><i class="fa fa-bullhorn"></i><span>Circular</span></a>
+        </li>
+        <li data-page="timetable">
+          <a href="#"><i class="fa fa-th"></i><span>Slot Timetable &amp; Enrollment</span></a>
+        </li>
+        <li data-page="attendance-marks">
+          <a href="#"><i class="fa fa-pencil-square-o"></i><span>Attendance &amp; Marks</span></a>
+        </li>
+        <li class="performance-item" data-page="attendance-marks">
+          <a href="#">
+            <i class="fa fa-line-chart"></i>
+            <span class="perf-text">Performance</span>
+            <span class="badge-new">NEW</span>
+            <span class="perf-term">Nov-Dec 2026</span>
+          </a>
+        </li>
+        <li data-page="reexam">
+          <a href="#"><i class="fa fa-edit"></i><span>Re-Exam. Result</span></a>
+        </li>
+        <li data-page="academic">
+          <a href="#"><i class="fa fa-graduation-cap"></i><span>Academic Result</span></a>
+        </li>
+        <li class="has-sub" id="hallticket-parent">
+          <a href="#" id="hallticket-toggle">
+            <i class="fa fa-file-o"></i><span>Hallticket</span>
+            <i class="fa fa-angle-left pull-right" id="hallticket-arrow"></i>
+          </a>
+          <ul class="sub-menu hidden" id="hallticket-sub">
+            <li data-page="hallticket-regular"><a href="#"><i class="fa fa-angle-right"></i> Hallticket</a></li>
+            <li data-page="hallticket-reappear"><a href="#"><i class="fa fa-angle-right"></i> Reappear Hallticket</a></li>
+            <li data-page="hallticket-supplementary"><a href="#"><i class="fa fa-angle-right"></i> Supplementary Hallticket</a></li>
+          </ul>
+        </li>
+        <li data-page="feedback">
+          <a href="#"><i class="fa fa-comments-o"></i><span>Feedback</span></a>
+        </li>
+        <li data-page="change-password">
+          <a href="#"><i class="fa fa-key"></i><span>Change Password</span></a>
+        </li>
+        <li id="student-logout-btn">
+          <a href="#"><i class="fa fa-sign-out"></i><span>Logout</span></a>
+        </li>
+      </ul>
+
+      <!-- ADMIN SIDEBAR -->
+      <ul class="sidebar-menu hidden" id="admin-sidebar-menu">
+        <li class="header">ADMINISTRATION</li>
+        <li class="active" data-admin-page="admin-students">
+          <a href="#"><i class="fa fa-users"></i><span>Registered Students</span></a>
+        </li>
+        <li data-admin-page="admin-register">
+          <a href="#"><i class="fa fa-user-plus"></i><span>Register New Student</span></a>
+        </li>
+        <li data-admin-page="admin-marks">
+          <a href="#"><i class="fa fa-edit"></i><span>Edit Marks, Att. &amp; Grades</span></a>
+        </li>
+        <li data-admin-page="admin-timetable">
+          <a href="#"><i class="fa fa-table"></i><span>Manage Timetable</span></a>
+        </li>
+        <li id="admin-logout-btn">
+          <a href="#"><i class="fa fa-sign-out"></i><span>Logout</span></a>
+        </li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="content-wrapper">
+
+    <!-- ===== STUDENT: DASHBOARD ===== -->
+    <section id="student-dashboard-page" class="hidden">
+      <div class="content-header">
+        <div>
+          <h1 class="dashboard-title">Dashboard</h1>
+          <p class="dashboard-subtitle">Course Enrollment Process</p>
+        </div>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li>Dashboard</li>
+          <li class="active">Pre-Course Enrollment</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box">
+          <div class="box-header with-border">
+            <h3 class="box-title">Instructions</h3>
+            <div class="box-tools"><span class="minus-icon">&minus;</span></div>
+          </div>
+          <div class="box-body instructions-body">
+            <div class="instruction-step"><strong>Step 1 - Batch</strong><ul>
+              <li>Once you choose a batch, please note that this selection is final and cannot be modified later.</li>
+              <li>Ensure that you are selecting the correct batch applicable to your academic program before proceeding.</li>
+            </ul></div>
+            <div class="instruction-step"><strong>Step 2 - List of Course</strong><ul>
+              <li>After confirming your batch, a detailed list of courses eligible for enrollment under the selected batch will be displayed.</li>
+              <li>Take a moment to review the list thoroughly before making your choices.</li>
+            </ul></div>
+            <div class="instruction-step"><strong>Step 3 - Registration</strong><ul>
+              <li>Click on each course you wish to enroll in. Your selection will be processed, and the system will attempt to register the course under your profile.</li>
+              <li>Make sure to select all the courses you intend to take for the term.</li>
+            </ul></div>
+            <div class="instruction-step"><strong>Step 4 - Status</strong><ul>
+              <li>Upon successful registration, all selected courses should be displayed in the table below as confirmation.</li>
+              <li>This table serves as your official list of registered subjects.</li>
+            </ul></div>
+            <div class="instruction-step"><strong>Step 5 - Re-Registration (If Necessary)</strong><ul>
+              <li>In the event that one or more of your selected subjects do not appear in the table, it may indicate that the registration attempt was unsuccessful.</li>
+              <li>In such cases, kindly revisit the course list and try to re-register the missing subjects to ensure your registration is complete.</li>
+            </ul></div>
+            <div class="agree-wrap">
+              <label class="agree-label"><input type="checkbox" id="agree-checkbox" /> I Agree</label>
+              <div><button type="button" class="btn-proceed" id="btn-proceed-enrollment">Proceed to Enrollment</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: CIRCULAR ===== -->
+    <section id="student-circular-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Circular</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li><i class="fa fa-bullhorn"></i> Circular</li>
+          <li class="active">Topic</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body">
+            <div class="circular-dir-header">
+              <span class="circular-dir-label">Directory</span>
+              <span class="circular-col">Post</span>
+              <span class="circular-col">Views</span>
+              <span class="circular-col">Last Post</span>
+            </div>
+            <div class="circular-section-title"><i class="fa fa-comments"></i> Topics</div>
+            <div class="circular-list">
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">Schedule for Course Enrollment/Registration - July- November 2018</a>
+                  <span class="ci-meta">by admin Sun Jun 24, 2018 02:39pm</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">25914<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Sun Jun 24, 2018 02:39pm</small></div></div>
+              </div>
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">Tentative Student Name List for December 2017-April 2018 -reg</a>
+                  <span class="ci-meta">by admin Wed Dec 06, 2017 09:37am</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">10137<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Wed Dec 06, 2017 09:37am</small></div></div>
+              </div>
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">Tentative Student Roll List for December 2017-April 2018 -reg</a>
+                  <span class="ci-meta">by admin Wed Dec 06, 2017 09:26am</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">2144<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Wed Dec 06, 2017 09:26am</small></div></div>
+              </div>
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">Course Registration for Higher Semester - Closed</a>
+                  <span class="ci-meta">by admin Wed Dec 06, 2017 07:01am</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">1625<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Wed Dec 06, 2017 07:01am</small></div></div>
+              </div>
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">Schedule for Course Enrollment/Registration - Dec 2017- Apr 2018</a>
+                  <span class="ci-meta">by admin Sun Dec 03, 2017 04:48pm</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">3357<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Sun Dec 03, 2017 04:48pm</small></div></div>
+              </div>
+              <div class="circular-item">
+                <span class="ci-lock"><i class="fa fa-lock"></i></span>
+                <div class="ci-body">
+                  <a class="ci-title">UG/PG Time Table for Dec 2017- Apr 2018 the link is closed</a>
+                  <span class="ci-meta">by admin Fri Nov 24, 2017 10:09am</span>
+                </div>
+                <span class="ci-stat">1<br/><small>Posts</small></span>
+                <span class="ci-stat">2271<br/><small>Views</small></span>
+                <div class="ci-last"><span class="ci-last-avatar"><i class="fa fa-user-circle fa-lg"></i></span><div><span class="ci-last-name">admin</span><br/><small>Fri Nov 24, 2017 10:09am</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: SLOT TIMETABLE & ENROLLMENT ===== -->
+    <section id="student-timetable-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Student — Control panel</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li class="active">Slot Timetable &amp; Enrollment</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body" id="timetable-content">
+            <!-- Filled by JS -->
+            <p class="text-muted">Loading timetable...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: ATTENDANCE & MARKS ===== -->
+    <section id="student-attendance-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Attendance &amp; Marks</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-edit"></i> Attendance &amp; Marks</li>
+          <li class="active">View</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body">
+            <div class="session-select-wrap">
+              <select id="student-session-select" class="session-select"></select>
+            </div>
+          </div>
+        </div>
+        <div class="box box-plain">
+          <div class="box-body">
+            <div class="student-info-grid">
+              <div class="info-row">
+                <div class="info-field"><label>Roll Number</label><input type="text" id="stu-info-roll" readonly class="readonly-input" /></div>
+                <div class="info-field"><label>Name</label><input type="text" id="stu-info-name" readonly class="readonly-input" /></div>
+                <div class="info-field spacer-field"></div>
+              </div>
+              <div class="info-row">
+                <div class="info-field"><label>Branch</label><input type="text" id="stu-info-branch" readonly class="readonly-input" /></div>
+                <div class="info-field info-field-sm"><label>Semester</label><input type="text" id="stu-info-semester" readonly class="readonly-input" /></div>
+                <div class="info-field info-field-sm"><label>Regulations</label><input type="text" id="stu-info-regulation" readonly class="readonly-input" /></div>
+              </div>
+              <div class="info-row">
+                <div class="info-field"><label>Campus</label><input type="text" id="stu-info-campus" readonly class="readonly-input" /></div>
+                <div class="info-field spacer-field"></div>
+                <div class="info-field spacer-field"></div>
+              </div>
+            </div>
+
+            <ul class="nav-tabs-custom">
+              <li class="active" data-tab="marks"><a href="#">Marks</a></li>
+              <li data-tab="profile"><a href="#">Profile</a></li>
+            </ul>
+
+            <div id="tab-content-marks" class="tab-pane active">
+              <div class="table-responsive">
+                <table class="au-marks-table">
+                  <thead><tr>
+                    <th class="th-blue th-sno">S.No.</th>
+                    <th class="th-blue th-code">Course Code</th>
+                    <th class="th-blue th-name">Course Name</th>
+                    <th class="th-green th-att">Att. 1</th>
+                    <th class="th-green th-att">Att. 2</th>
+                    <th class="th-green th-att">Att. 3</th>
+                    <th class="th-green th-att-pct">Att.(%)</th>
+                    <th class="th-navy th-assess">Assess. 1</th>
+                    <th class="th-navy th-assess">Assess. 2</th>
+                    <th class="th-navy th-assess">Assess. 3</th>
+                    <th class="th-navy th-assess">I. Assess</th>
+                    <th class="th-pink th-grade">Grade</th>
+                  </tr></thead>
+                  <tbody id="student-marks-tbody"></tbody>
+                </table>
+              </div>
+              <div class="table-responsive legend-wrap">
+                <table class="legend-table"><thead><tr>
+                  <th style="width:28%">Grade Representation</th>
+                  <th style="width:18%">Not Published</th>
+                  <th style="width:18%">Published</th>
+                  <th style="width:18%">Break of Studies</th>
+                  <th style="width:18%">Withheld</th>
+                </tr></thead><tbody><tr>
+                  <td class="legend-label-blue">Color</td>
+                  <td class="swatch-not-published"></td>
+                  <td class="swatch-published"></td>
+                  <td class="swatch-break"></td>
+                  <td class="swatch-withheld"></td>
+                </tr></tbody></table>
+              </div>
+              <div class="table-responsive legend-wrap">
+                <table class="legend-table grade-point-table"><thead><tr>
+                  <th>Letter Grade</th><th>O/S</th><th>A+</th><th>A</th><th>B+</th><th>B</th><th>C</th><th>RA/U</th><th>SA</th><th>-</th>
+                </tr></thead><tbody>
+                  <tr><td class="legend-label-blue">Letter Grade</td><td>Outstanding</td><td>Excellent</td><td>Very Good</td><td>Good</td><td>Average</td><td>Satisfactory</td><td>ReAppear</td><td>Shortage of Attendance</td><td>Withheld</td></tr>
+                  <tr><td class="legend-label-blue">Grade Point</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>0</td><td>0</td><td>-</td></tr>
+                </tbody></table>
+              </div>
+              <p class="disclaimer-text">Disclaimer: Results are subject to change after verification.</p>
+            </div>
+
+            <div id="tab-content-profile" class="tab-pane hidden">
+              <div class="profile-card">
+                <img id="profile-tab-photo" src="" alt="Student Photo" class="profile-tab-photo" />
+                <div class="profile-details-grid">
+                  <div><span>Roll Number:</span> <strong id="prof-roll"></strong></div>
+                  <div><span>Full Name:</span> <strong id="prof-name"></strong></div>
+                  <div><span>Email ID:</span> <strong id="prof-email"></strong></div>
+                  <div><span>Semester:</span> <strong id="prof-semester"></strong></div>
+                  <div><span>Regulation:</span> <strong id="prof-regulation"></strong></div>
+                  <div><span>Branch:</span> <strong id="prof-branch"></strong></div>
+                  <div><span>Campus:</span> <strong id="prof-campus"></strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: HALLTICKET (Regular - Instructions Only) ===== -->
+    <section id="student-hallticket-regular-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Regular Hallticket</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li class="active">Regular Hallticket</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body hallticket-body">
+            <h2 class="ht-main-title">INSTRUCTIONS TO THE CANDIDATES</h2>
+            <p class="ht-warning">Possession of cell phones / any incriminating material / any electronic storage devices / programmable calculators lead to invalidation of all the theory and practical subjects registered by the candidate.</p>
+            <p class="ht-section-label">The Candidates must:</p>
+            <ul class="ht-list">
+              <li>Collect the Hall Ticket, and sign it before coming to the examinations.</li>
+              <li>Produce Identity Card &amp; and Hall Ticket during <strong>all</strong> the examinations with out fail.</li>
+              <li>Carefully take note of the date &amp; session for the subject from the ACOE website / Department notice board.</li>
+              <li>Ensure the signature of the hall superintendent corresponding to the course name.</li>
+              <li>Carefully Read the instructions given in the second page of the answer booklet.</li>
+              <li>Write the Register Number, Course Code, Course Name and other details legibly on the appropriate column of answer script.</li>
+              <li>Avoid overwriting and wrong information in the answer booklet.</li>
+              <li>Use only approved data books / tables attested by the concerned HOD / Chief Superintendent. Also the data books / tables should not have any written matter / unwanted markings etc.</li>
+            </ul>
+            <p class="ht-section-label">The Candidates must not:</p>
+            <ul class="ht-list">
+              <li>Posses Mobile phones, programmable calculators / watches, other electronic gadgets like wireless / blue tooth devices, notes &amp; books, bit papers, recording devices inside the examination hall.</li>
+              <li>Borrow any material from others.</li>
+              <li>Bring any valuables things to the examination hall and others during the examinations.</li>
+              <li>Indulge in any sort of malpractice viz. writing on any portion of the body / dress / kerchief, etc.</li>
+              <li>Mark any unnecessary information either in the question paper or answer scripts.</li>
+              <li>Leave the examination hall without the permission of the concerned Hall Superintendent.</li>
+              <li>Leave the examination hall during the first 30 minutes and last 15 minutes of the examination duration.</li>
+            </ul>
+            <p class="ht-section-label">The Candidate:</p>
+            <ol class="ht-candidate-list">
+              <li>is permitted to enter inside the examination hall only before 15 minutes of commencement of examination.</li>
+              <li>will not be permitted after 30 minutes from the commencement of examination.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: PROCESS CLOSED (Reexam, Academic, Hallticket-sub, etc.) ===== -->
+    <section id="student-closed-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title" id="closed-page-title">Process</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li class="active" id="closed-page-crumb">Section</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="closed-page-content">
+          <p class="closed-page-msg">This process is<br/>closed now.</p>
+          <p class="closed-page-sub">In case any query, contact ACOE(UDe) or front desk of ACOE office.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: FEEDBACK ===== -->
+    <section id="student-feedback-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Feedback</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li class="active">Feedback</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain"><div class="box-body">
+          <p class="closed-page-msg" style="font-size:28px;">Feedback process is<br/>closed now.</p>
+          <p class="closed-page-sub">In case any query, contact ACOE(UDe) or front desk of ACOE office.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT: CHANGE PASSWORD ===== -->
+    <section id="student-changepass-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Change Password</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-home"></i> Home</li>
+          <li class="active">Change Password</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-header with-border"><h3 class="box-title">Update Your Password</h3></div>
+          <div class="box-body">
+            <div id="cp-feedback" class="hidden"></div>
+            <form id="change-pass-form" style="max-width:380px;">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="cp-current" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="cp-new" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="cp-confirm" class="form-control" required />
+              </div>
+              <button type="submit" class="btn-proceed">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: REGISTERED STUDENTS ===== -->
+    <section id="admin-students-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Admin Panel — Registered Students</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-shield"></i> Admin</li>
+          <li class="active">Registered Students</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-header with-border admin-box-header">
+            <h3 class="box-title">All Registered Student Accounts &amp; Credentials</h3>
+            <button type="button" class="btn-proceed" id="btn-go-register">
+              <i class="fa fa-user-plus"></i> Register New Student
+            </button>
+          </div>
+          <div class="box-body">
+            <div class="table-responsive">
+              <table class="au-marks-table admin-table">
+                <thead><tr>
+                  <th class="th-blue">Photo</th>
+                  <th class="th-blue">Roll No (ID)</th>
+                  <th class="th-blue">Name</th>
+                  <th class="th-blue">Email ID</th>
+                  <th class="th-navy">Password</th>
+                  <th class="th-green">Semester</th>
+                  <th class="th-green">Regulation</th>
+                  <th class="th-pink">Actions</th>
+                </tr></thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: REGISTER NEW STUDENT ===== -->
+    <section id="admin-register-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Register New Student</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-shield"></i> Admin</li>
+          <li class="active">Register Student</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-header with-border">
+            <h3 class="box-title">Create Student Account (Roll No is Login Username)</h3>
+          </div>
+          <div class="box-body">
+            <div id="admin-reg-feedback" class="hidden"></div>
+            <form id="admin-register-form" class="admin-form-grid">
+              <div class="form-group">
+                <label>Roll Number (Login Username) *</label>
+                <input type="text" id="reg-rollno" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Student Full Name *</label>
+                <input type="text" id="reg-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Email ID *</label>
+                <input type="email" id="reg-email" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Student Password *</label>
+                <input type="text" id="reg-password" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Semester *</label>
+                <select id="reg-semester" class="form-control" required>
+                  <option value="1">1</option><option value="2">2</option>
+                  <option value="3">3</option><option value="4">4</option>
+                  <option value="5">5</option><option value="6">6</option>
+                  <option value="7">7</option><option value="8">8</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Regulation *</label>
+                <select id="reg-regulation" class="form-control" required>
+                  <option value="2023">2023</option>
+                  <option value="2021">2021</option>
+                  <option value="2017">2017</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Branch</label>
+                <input type="text" id="reg-branch" class="form-control" value="B.E COMPUTER SCIENCE AND ENGINEERING" />
+              </div>
+              <div class="form-group">
+                <label>Campus</label>
+                <input type="text" id="reg-campus" class="form-control" value="COLLEGE OF ENGINEERING GUINDY" />
+              </div>
+              <div class="form-group form-group-full">
+                <label>Student Photo</label>
+                <div class="photo-upload-row">
+                  <input type="file" id="reg-photo" accept="image/*" class="form-control" />
+                  <img id="reg-photo-preview" src="" alt="Preview" class="reg-photo-preview hidden" />
+                </div>
+              </div>
+              <div class="form-group form-group-full">
+                <button type="submit" class="btn-proceed"><i class="fa fa-check"></i> Create Student Account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: EDIT MARKS, ATTENDANCE & GRADES ===== -->
+    <section id="admin-marks-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Edit Student Marks, Attendance &amp; Grades</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-shield"></i> Admin</li>
+          <li class="active">Marks &amp; Grades Editor</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body">
+            <div class="admin-selector-bar">
+              <div class="form-group">
+                <label>Select Student (Roll No - Name)</label>
+                <select id="admin-select-student" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label>Select Session / Semester</label>
+                <select id="admin-select-session" class="form-control"></select>
+              </div>
+              <div class="form-group admin-btn-group">
+                <button type="button" class="btn-proceed" id="btn-admin-save-marks"><i class="fa fa-save"></i> Save Changes</button>
+                <button type="button" class="btn-secondary" id="btn-admin-add-course"><i class="fa fa-plus"></i> Add Course</button>
+              </div>
+            </div>
+            <!-- Add New Session -->
+            <div class="add-session-bar">
+              <button type="button" class="btn-secondary" id="btn-show-add-session"><i class="fa fa-calendar-plus-o"></i> Add New Session</button>
+              <div id="add-session-form" class="hidden" style="display:none;">
+                <input type="text" id="new-session-name" class="form-control" placeholder="e.g. Jan 2027 - Apr 2027" style="width:220px;" />
+                <select id="new-session-sem" class="form-control" style="width:120px;">
+                  <option value="1">Sem 1</option><option value="2">Sem 2</option>
+                  <option value="3">Sem 3</option><option value="4">Sem 4</option>
+                  <option value="5">Sem 5</option><option value="6">Sem 6</option>
+                  <option value="7">Sem 7</option><option value="8">Sem 8</option>
+                </select>
+                <button type="button" class="btn-proceed" id="btn-create-session"><i class="fa fa-check"></i> Create Session</button>
+                <button type="button" class="btn-secondary" id="btn-cancel-session">Cancel</button>
+              </div>
+            </div>
+            <div id="admin-marks-feedback" class="hidden"></div>
+            <div class="table-responsive">
+              <table class="au-marks-table admin-edit-table">
+                <thead><tr>
+                  <th class="th-blue">S.No</th>
+                  <th class="th-blue">Course Code</th>
+                  <th class="th-blue">Course Name</th>
+                  <th class="th-green">Att. 1</th>
+                  <th class="th-green">Att. 2</th>
+                  <th class="th-green">Att. 3</th>
+                  <th class="th-green">Att.(%)</th>
+                  <th class="th-navy">Assess. 1</th>
+                  <th class="th-navy">Assess. 2</th>
+                  <th class="th-navy">Assess. 3</th>
+                  <th class="th-navy">I. Assess</th>
+                  <th class="th-pink">Grade</th>
+                  <th class="th-pink">Status</th>
+                  <th class="th-blue">Del</th>
+                </tr></thead>
+                <tbody id="admin-marks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: MANAGE TIMETABLE ===== -->
+    <section id="admin-timetable-page" class="hidden">
+      <div class="content-header">
+        <h1 class="att-page-title">Manage Student Timetable</h1>
+        <ol class="breadcrumb">
+          <li><i class="fa fa-shield"></i> Admin</li>
+          <li class="active">Timetable Manager</li>
+        </ol>
+      </div>
+      <div class="content">
+        <div class="box box-plain">
+          <div class="box-body">
+            <div class="admin-selector-bar">
+              <div class="form-group">
+                <label>Select Student</label>
+                <select id="tt-select-student" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label>Select Session</label>
+                <select id="tt-select-session" class="form-control"></select>
+              </div>
+              <div class="form-group admin-btn-group">
+                <button type="button" class="btn-proceed" id="btn-save-timetable"><i class="fa fa-save"></i> Save Timetable</button>
+                <button type="button" class="btn-secondary" id="btn-add-tt-course"><i class="fa fa-plus"></i> Add Course</button>
+              </div>
+            </div>
+            <div id="tt-feedback" class="hidden"></div>
+            <div class="table-responsive">
+              <table class="au-marks-table admin-edit-table">
+                <thead><tr>
+                  <th class="th-blue">S.No</th>
+                  <th class="th-blue">Subject Code</th>
+                  <th class="th-blue">Subject Name</th>
+                  <th class="th-green">Type</th>
+                  <th class="th-navy">Staff Name</th>
+                  <th class="th-green">Slot</th>
+                  <th class="th-pink">Credit</th>
+                  <th class="th-blue">Del</th>
+                </tr></thead>
+                <tbody id="tt-courses-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end .content-wrapper -->
+
+  <footer class="main-footer">
+    <strong>Copyright &copy; 2026 <a href="#">SEMS</a>.</strong> All rights reserved.
+  </footer>
+</div><!-- end #portal-view -->
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
