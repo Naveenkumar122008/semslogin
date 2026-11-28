@@ -12,9 +12,9 @@
     );
 
 const ADMIN_CREDENTIALS = {
-    id: "demo12",
-    password: "nano@123",
-    name: "SEMS ADMINISTRATOR"
+    id: "demo-admin",
+    password: "DemoAdmin2026!",
+    name: "DEMO ADMINISTRATOR"
 };
 
   const DEFAULT_SESSIONS = [
@@ -28,7 +28,7 @@ const ADMIN_CREDENTIALS = {
       rollNo: "2025103535",
       name: "NAVEENKUMAR N",
       email: "naveenkumar.n@annauniv.edu",
-      password: "naveen@123",
+      password: "1234",
       semester: "3",
       regulation: "2023",
       branch: "B.E COMPUTER SCIENCE AND ENGINEERING",
