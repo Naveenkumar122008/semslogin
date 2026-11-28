@@ -12,7 +12,7 @@
     );
 
 const ADMIN_CREDENTIALS = {
-    id: "nano12",
+    id: "demo12",
     password: "nano@123",
     name: "SEMS ADMINISTRATOR"
 };
