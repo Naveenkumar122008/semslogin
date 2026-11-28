@@ -12,9 +12,9 @@
     );
 
 const ADMIN_CREDENTIALS = {
-    id: "demo-admin",
-    password: "DemoAdmin2026!",
-    name: "DEMO ADMINISTRATOR"
+    id: "nano12",
+    password: "nano@123",
+    name: "SEMS ADMINISTRATOR"
 };
 
   const DEFAULT_SESSIONS = [
@@ -24,15 +24,15 @@ const ADMIN_CREDENTIALS = {
   ];
 
   const INITIAL_STUDENTS = [
-{
-    rollNo: "DEMO2026001",
-    name: "DEMO STUDENT",
-    email: "student@example.com",
-    password: "DemoStudent2026!",
-    semester: "3",
-    regulation: "2023",
-    branch: "DEMO COMPUTER SCIENCE",
-    campus: "DEMO CAMPUS",
+    {
+      rollNo: "2025103535",
+      name: "NAVEENKUMAR N",
+      email: "naveenkumar.n@annauniv.edu",
+      password: "naveen@123",
+      semester: "3",
+      regulation: "2023",
+      branch: "B.E COMPUTER SCIENCE AND ENGINEERING",
+      campus: "COLLEGE OF ENGINEERING GUINDY",
       photo: DEFAULT_AVATAR,
       sessions: {
         "Jul 2025 - Nov 2025": {
