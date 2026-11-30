@@ -7,27 +7,13 @@
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
         '<rect width="120" height="120" fill="#d9e4ec"/>' +
         '<circle cx="60" cy="44" r="22" fill="#3c8dbc"/>' +
-        '<path d="M22 110c0-21 17-36 38-36s38 15 38 36" fill="#3c8dbc"/>' +
-      "</svg>"
-    );
-
-const ADMIN_CREDENTIALS = {
-    id: "demo-admin",
-    password: "DemoAdmin2026!",
-    name: "DEMO ADMINISTRATOR"
-};
-
-  const DEFAULT_SESSIONS = [
-    "Jul 2025 - Nov 2025",
-    "Jan 2026 - Apr 2026",
-    "Jul 2026 - Nov 2026"
-  ];
-
-  const INITIAL_STUDENTS = [
-    {
+        '<path d="M22 110c0-21 17-36 38-36s38 15 38 36" fill="#3c8dbc"/>' +"</svg>");
+const ADMIN_CREDENTIALS = {id: "nano12",password: "nano@123",name: "ADMINISTRATOR"};
+  const DEFAULT_SESSIONS = ["Jul 2025 - Nov 2025","Jan 2026 - Apr 2026","Jul 2026 - Nov 2026"];
+  const INITIAL_STUDENTS = [{
       rollNo: "2025103535",
-      name: "NAVEENKUMAR N",
-      email: "naveenkumar.n@annauniv.edu",
+      name: "NAVEEN",
+      email: "naveen@annauniv.edu",
       password: "1234",
       semester: "3",
       regulation: "2023",
